@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function user() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function isPro() { return request.auth != null && user().pro == true; }
+
+    // 쓰기는 전부 Cloud Functions(Admin SDK)만
+    match /users/{uid} { allow read: if request.auth != null && request.auth.uid == uid; }
+    match /airportStatus/{code} {
+      allow get: if request.auth != null && (isPro() || code in user().watchlist);
+      allow list: if isPro();
+    }
+  }
+}

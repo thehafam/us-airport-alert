@@ -1,0 +1,24 @@
+{
+  "name": "airport-alert-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --import tsx --test test/*.test.ts",
+    "build:airports": "tsx scripts/build-airports.ts"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0",
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "main": "lib/index.js"
+}
