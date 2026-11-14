@@ -1,0 +1,3 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.thehafam.airportalert.**$$serializer { *; }
+-keepclassmembers class com.thehafam.airportalert.** { *** Companion; }
