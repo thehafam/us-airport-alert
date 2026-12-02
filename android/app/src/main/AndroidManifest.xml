@@ -18,6 +18,16 @@
             </intent-filter>
         </activity>
 
+        <service android:name=".push.AlertMessagingService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="airport_alerts" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_plane" />
+
         <!-- HiltWorkerFactory 사용 → 기본 WorkManager 초기화 비활성화 -->
         <provider
             android:name="androidx.startup.InitializationProvider"
