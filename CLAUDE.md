@@ -17,6 +17,7 @@
 - **백엔드/서버:** Node.js (TypeScript) on Firebase Cloud Functions + Firestore + Firebase Cloud Messaging (FCM, 공항별 topic 구독)
 - **데이터 소스:** FAA NAS Status API (`https://nasstatus.faa.gov/api/airport-status-information`, XML) — 공항 단위 Ground Stop / Ground Delay / 출도착 지연 / 폐쇄. 항공편별 결항 API는 v1 범위 외 (공항 운항 중단 = 사실상 전 항공편 결항으로 간주)
 - **구독 검증:** 서버측 Google Play Developer API로 영수증 검증 (클라이언트 단독 판단 금지)
+- **빌드 JDK:** Android 빌드(`gradlew`)는 JDK 21(또는 17) 사용. Android Studio 번들 JBR 25는 Gradle 8.x 미지원이므로 금지. JDK 경로는 셸 세션의 `JAVA_HOME`으로만 지정하고 `gradle.properties`의 `org.gradle.java.home` 등 PC별 경로는 커밋 금지.
 
 ## 2. 크레딧 효율성 지침 (Token Saving Rules)
 - **모듈화 및 점진적 개발:** 한 번에 거대한 코드를 짜지 말고, 기능별로 쪼개서(예: 1. API 파싱 워커 ➔ 2. 로컬 DB ➔ 3. UI 컴포넌트) 작성할 것.
